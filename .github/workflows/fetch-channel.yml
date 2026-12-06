@@ -4,7 +4,7 @@ name: fetch-channel
 on:
   push:
     branches: ['claude/**']
-    paths: ['.github/fetch-targets.txt', '.github/fetch-details.txt', '.github/fetch-search.txt']
+    paths: ['.github/fetch-targets.txt', '.github/fetch-details.txt', '.github/fetch-search.txt', '.github/fetch-refresh.txt']
   workflow_dispatch:
 permissions:
   contents: write
@@ -98,7 +98,11 @@ jobs:
               if f.endswith('channels.json'): continue
               for e in (json.load(open(f)).get('entries') or []):
                   if e.get('channel_id'): ids.add(e['channel_id'])
-          for cid in sorted(ids-set(known)):
+          import os,datetime
+          ref=set()
+          if os.path.exists('.github/fetch-refresh.txt'):
+              ref={l.strip() for l in open('.github/fetch-refresh.txt') if l.strip().startswith('UC')}
+          for cid in sorted((ids-set(known))|ref):
               try: x=urllib.request.urlopen(f'https://www.youtube.com/feeds/videos.xml?channel_id={cid}',timeout=20).read().decode()
               except Exception: continue
               head=x.split('<entry>')[0]
@@ -107,7 +111,7 @@ jobs:
               for ent in x.split('<entry>')[1:]:
                   g=lambda r:(re.search(r,ent) or [None,None])[1]
                   vids.append({'id':g(r'<yt:videoId>([^<]+)'),'title':html.unescape(g(r'<title>([^<]+)') or ''),'published':g(r'<published>([^<]+)'),'views':int(g(r'views="(\d+)"') or 0)})
-              known[cid]={'name':html.unescape(t[1]) if t else None,'created':m[1] if m else None,'recent':vids}
+              known[cid]={'name':html.unescape(t[1]) if t else None,'created':m[1] if m else None,'recent':vids,'fetched':datetime.datetime.utcnow().isoformat()[:16]}
           json.dump(known,open(out,'w'),ensure_ascii=False,indent=1)
           PY
       - name: thumb-notes
