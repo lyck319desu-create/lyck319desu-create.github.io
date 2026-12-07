@@ -1,0 +1,38 @@
+name: voice-pitch
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/voice-pitch.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pitch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - run: pip install -q yt-dlp librosa soundfile numpy && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: measure
+        run: |
+          mkdir -p analysis/raw/voice_pitch a
+          while read -r vid; do
+            case "$vid" in ""|"#"*) continue;; esac
+            yt-dlp -q -f bestaudio --download-sections "*60-180" -x --audio-format wav -o "a/$vid.%(ext)s" "https://www.youtube.com/watch?v=$vid" < /dev/null 2>> analysis/raw/voice_pitch/err.txt || true
+          done < .github/voice-pitch.txt
+          python3 - <<'PY'
+          import glob,json,os,librosa,numpy as np
+          out={}
+          for f in sorted(glob.glob('a/*.wav')):
+              y,sr=librosa.load(f,sr=16000,mono=True)
+              f0,v,_=librosa.pyin(y,fmin=60,fmax=400,sr=sr)
+              f0=f0[~np.isnan(f0)]
+              med=float(np.median(f0)) if len(f0) else None
+              out[os.path.basename(f)[:-4]]={'median_f0_hz':med,'voiced_sec':round(len(f0)*512/sr,1),'guess':None if med is None else ('男性' if med<160 else '女性')}
+          json.dump(out,open('analysis/raw/voice_pitch/result.json','w'),ensure_ascii=False,indent=1)
+          print(out)
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add analysis/raw/voice_pitch && git commit -qm "voice pitch result" && git pull -q --rebase && git push -q || true
