@@ -1,0 +1,41 @@
+name: storyboard
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/sb-ids.txt']
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q yt-dlp pillow
+      - run: |
+          while read -r id; do
+            case "$id" in ""|"#"*) continue;; esac
+            out="analysis/sb/$id"; mkdir -p "$out"
+            yt-dlp -J --skip-download "https://www.youtube.com/watch?v=$id" > "$out/info.json" 2> "$out/err.txt" || true
+            python3 - "$out" <<'PY'
+          import json,sys,urllib.request,os
+          out=sys.argv[1]
+          try: d=json.load(open(f'{out}/info.json'))
+          except Exception as e:
+              open(f'{out}/summary.txt','w').write('no info '+str(e)); sys.exit()
+          s={k:d.get(k) for k in ['title','duration','view_count','description','chapters','tags','upload_date','channel']}
+          json.dump(s,open(f'{out}/summary.json','w'),ensure_ascii=False,indent=1)
+          sbs=[f for f in d.get('formats',[]) if (f.get('format_note')=='storyboard')]
+          sbs.sort(key=lambda f:-(f.get('width') or 0)*(f.get('height') or 0))
+          info=[]
+          if sbs:
+              f=sbs[0]; info.append({k:f.get(k) for k in ['format_id','width','height','rows','columns','fps']})
+              for i,fr in enumerate(f.get('fragments') or []):
+                  try: urllib.request.urlretrieve(fr['url'],f'{out}/sb_{i:03d}.jpg')
+                  except Exception as e: info.append(str(e))
+          json.dump(info,open(f'{out}/sb_info.json','w'),indent=1)
+          PY
+            rm -f "$out/info.json"
+          done < .github/sb-ids.txt
+          ls -R analysis/sb | head -80
+          git config user.name github-actions; git config user.email actions@github.com
+          git add analysis/sb && git commit -qm "storyboards" && git pull -q --rebase && git push -q || true
