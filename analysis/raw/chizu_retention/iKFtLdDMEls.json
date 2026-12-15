@@ -4,18 +4,18 @@
   "title": "日本の地図に「砂漠」と書かれた場所は、伊豆大島（東京都）だけ",
   "published_at": "2026-11-17T12:00:20+09:00",
   "duration_seconds": 52,
-  "age_days_at_fetch": 26.98,
-  "fetched_at": "2026-12-14T11:35:04+09:00",
+  "age_days_at_fetch": 27.99,
+  "fetched_at": "2026-12-15T11:46:13+09:00",
   "period": {
     "start": "2026-11-17",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
   },
   "summary": {
-    "views": 1025,
-    "engagedViews": 565,
+    "views": 1026,
+    "engagedViews": 566,
     "estimatedMinutesWatched": 511,
     "averageViewDuration": 53,
-    "averageViewPercentage": 102.08,
+    "averageViewPercentage": 101.94000000000001,
     "subscribersGained": 1,
     "likes": 16,
     "shares": 0,
@@ -24,502 +24,502 @@
   "audience_retention": [
     {
       "elapsedVideoTimeRatio": 0.01,
-      "audienceWatchRatio": 1.6708,
+      "audienceWatchRatio": 1.6696,
       "relativeRetentionPerformance": 0.65025
     },
     {
       "elapsedVideoTimeRatio": 0.02,
-      "audienceWatchRatio": 1.6531,
-      "relativeRetentionPerformance": 0.6129
+      "audienceWatchRatio": 1.6519,
+      "relativeRetentionPerformance": 0.61285
     },
     {
       "elapsedVideoTimeRatio": 0.03,
-      "audienceWatchRatio": 1.6354,
-      "relativeRetentionPerformance": 0.57975
+      "audienceWatchRatio": 1.6343,
+      "relativeRetentionPerformance": 0.5797
     },
     {
       "elapsedVideoTimeRatio": 0.04,
-      "audienceWatchRatio": 1.6247999999999998,
-      "relativeRetentionPerformance": 0.55675
+      "audienceWatchRatio": 1.6237000000000001,
+      "relativeRetentionPerformance": 0.5567
     },
     {
       "elapsedVideoTimeRatio": 0.05,
-      "audienceWatchRatio": 1.6141999999999999,
-      "relativeRetentionPerformance": 0.5441
+      "audienceWatchRatio": 1.6131,
+      "relativeRetentionPerformance": 0.544
     },
     {
       "elapsedVideoTimeRatio": 0.06,
-      "audienceWatchRatio": 1.6124,
-      "relativeRetentionPerformance": 0.53835
+      "audienceWatchRatio": 1.6113,
+      "relativeRetentionPerformance": 0.53825
     },
     {
       "elapsedVideoTimeRatio": 0.07,
-      "audienceWatchRatio": 1.5965,
-      "relativeRetentionPerformance": 0.53595
+      "audienceWatchRatio": 1.5954,
+      "relativeRetentionPerformance": 0.53585
     },
     {
       "elapsedVideoTimeRatio": 0.08,
-      "audienceWatchRatio": 1.5947,
-      "relativeRetentionPerformance": 0.5347
+      "audienceWatchRatio": 1.5936000000000001,
+      "relativeRetentionPerformance": 0.5346
     },
     {
       "elapsedVideoTimeRatio": 0.09,
-      "audienceWatchRatio": 1.554,
-      "relativeRetentionPerformance": 0.5338
+      "audienceWatchRatio": 1.5530000000000002,
+      "relativeRetentionPerformance": 0.5337
     },
     {
       "elapsedVideoTimeRatio": 0.1,
-      "audienceWatchRatio": 1.4903,
-      "relativeRetentionPerformance": 0.533
+      "audienceWatchRatio": 1.4894,
+      "relativeRetentionPerformance": 0.53285
     },
     {
       "elapsedVideoTimeRatio": 0.11,
-      "audienceWatchRatio": 1.4637,
-      "relativeRetentionPerformance": 0.5322
+      "audienceWatchRatio": 1.4628999999999999,
+      "relativeRetentionPerformance": 0.53205
     },
     {
       "elapsedVideoTimeRatio": 0.12,
-      "audienceWatchRatio": 1.4406999999999999,
-      "relativeRetentionPerformance": 0.53145
+      "audienceWatchRatio": 1.4399000000000002,
+      "relativeRetentionPerformance": 0.53125
     },
     {
       "elapsedVideoTimeRatio": 0.13,
-      "audienceWatchRatio": 1.3894,
-      "relativeRetentionPerformance": 0.5307
+      "audienceWatchRatio": 1.3887,
+      "relativeRetentionPerformance": 0.5305
     },
     {
       "elapsedVideoTimeRatio": 0.14,
-      "audienceWatchRatio": 1.3503999999999998,
-      "relativeRetentionPerformance": 0.52995
+      "audienceWatchRatio": 1.3497999999999999,
+      "relativeRetentionPerformance": 0.52975
     },
     {
       "elapsedVideoTimeRatio": 0.15,
-      "audienceWatchRatio": 1.3274000000000001,
-      "relativeRetentionPerformance": 0.5293
+      "audienceWatchRatio": 1.3269,
+      "relativeRetentionPerformance": 0.5291
     },
     {
       "elapsedVideoTimeRatio": 0.16,
-      "audienceWatchRatio": 1.3097,
-      "relativeRetentionPerformance": 0.5287
+      "audienceWatchRatio": 1.3092,
+      "relativeRetentionPerformance": 0.52845
     },
     {
       "elapsedVideoTimeRatio": 0.17,
-      "audienceWatchRatio": 1.2956,
-      "relativeRetentionPerformance": 0.5282
-    },
-    {
-      "elapsedVideoTimeRatio": 0.18,
-      "audienceWatchRatio": 1.2761,
-      "relativeRetentionPerformance": 0.5278
-    },
-    {
-      "elapsedVideoTimeRatio": 0.19,
-      "audienceWatchRatio": 1.2566,
-      "relativeRetentionPerformance": 0.52745
-    },
-    {
-      "elapsedVideoTimeRatio": 0.2,
-      "audienceWatchRatio": 1.2319,
-      "relativeRetentionPerformance": 0.52725
-    },
-    {
-      "elapsedVideoTimeRatio": 0.21,
-      "audienceWatchRatio": 1.2053,
-      "relativeRetentionPerformance": 0.5271
-    },
-    {
-      "elapsedVideoTimeRatio": 0.22,
-      "audienceWatchRatio": 1.1876,
-      "relativeRetentionPerformance": 0.52715
-    },
-    {
-      "elapsedVideoTimeRatio": 0.23,
-      "audienceWatchRatio": 1.1752,
-      "relativeRetentionPerformance": 0.5273
-    },
-    {
-      "elapsedVideoTimeRatio": 0.24,
-      "audienceWatchRatio": 1.1681,
-      "relativeRetentionPerformance": 0.52755
-    },
-    {
-      "elapsedVideoTimeRatio": 0.25,
-      "audienceWatchRatio": 1.1593,
+      "audienceWatchRatio": 1.2951,
       "relativeRetentionPerformance": 0.52795
     },
     {
+      "elapsedVideoTimeRatio": 0.18,
+      "audienceWatchRatio": 1.2756,
+      "relativeRetentionPerformance": 0.5275
+    },
+    {
+      "elapsedVideoTimeRatio": 0.19,
+      "audienceWatchRatio": 1.2562,
+      "relativeRetentionPerformance": 0.52715
+    },
+    {
+      "elapsedVideoTimeRatio": 0.2,
+      "audienceWatchRatio": 1.2314,
+      "relativeRetentionPerformance": 0.5269
+    },
+    {
+      "elapsedVideoTimeRatio": 0.21,
+      "audienceWatchRatio": 1.2048999999999999,
+      "relativeRetentionPerformance": 0.52675
+    },
+    {
+      "elapsedVideoTimeRatio": 0.22,
+      "audienceWatchRatio": 1.1873,
+      "relativeRetentionPerformance": 0.52675
+    },
+    {
+      "elapsedVideoTimeRatio": 0.23,
+      "audienceWatchRatio": 1.1749,
+      "relativeRetentionPerformance": 0.52685
+    },
+    {
+      "elapsedVideoTimeRatio": 0.24,
+      "audienceWatchRatio": 1.1678,
+      "relativeRetentionPerformance": 0.5271
+    },
+    {
+      "elapsedVideoTimeRatio": 0.25,
+      "audienceWatchRatio": 1.159,
+      "relativeRetentionPerformance": 0.52745
+    },
+    {
       "elapsedVideoTimeRatio": 0.26,
-      "audienceWatchRatio": 1.1575,
-      "relativeRetentionPerformance": 0.52835
+      "audienceWatchRatio": 1.1572,
+      "relativeRetentionPerformance": 0.5279
     },
     {
       "elapsedVideoTimeRatio": 0.27,
-      "audienceWatchRatio": 1.1504,
-      "relativeRetentionPerformance": 0.52885
+      "audienceWatchRatio": 1.1484,
+      "relativeRetentionPerformance": 0.52835
     },
     {
       "elapsedVideoTimeRatio": 0.28,
-      "audienceWatchRatio": 1.1257,
-      "relativeRetentionPerformance": 0.52945
+      "audienceWatchRatio": 1.1237000000000001,
+      "relativeRetentionPerformance": 0.5289
     },
     {
       "elapsedVideoTimeRatio": 0.29,
-      "audienceWatchRatio": 1.1220999999999999,
-      "relativeRetentionPerformance": 0.5301
+      "audienceWatchRatio": 1.1201,
+      "relativeRetentionPerformance": 0.52955
     },
     {
       "elapsedVideoTimeRatio": 0.3,
-      "audienceWatchRatio": 1.0991,
-      "relativeRetentionPerformance": 0.53085
+      "audienceWatchRatio": 1.0972,
+      "relativeRetentionPerformance": 0.5303
     },
     {
       "elapsedVideoTimeRatio": 0.31,
-      "audienceWatchRatio": 1.0937999999999999,
-      "relativeRetentionPerformance": 0.5317
+      "audienceWatchRatio": 1.0918999999999999,
+      "relativeRetentionPerformance": 0.53115
     },
     {
       "elapsedVideoTimeRatio": 0.32,
-      "audienceWatchRatio": 1.0832,
-      "relativeRetentionPerformance": 0.53265
+      "audienceWatchRatio": 1.0813,
+      "relativeRetentionPerformance": 0.5321
     },
     {
       "elapsedVideoTimeRatio": 0.33,
-      "audienceWatchRatio": 1.0814,
-      "relativeRetentionPerformance": 0.53365
+      "audienceWatchRatio": 1.0795000000000001,
+      "relativeRetentionPerformance": 0.53305
     },
     {
       "elapsedVideoTimeRatio": 0.34,
-      "audienceWatchRatio": 1.0761,
-      "relativeRetentionPerformance": 0.53465
+      "audienceWatchRatio": 1.0742,
+      "relativeRetentionPerformance": 0.5341
     },
     {
       "elapsedVideoTimeRatio": 0.35,
-      "audienceWatchRatio": 1.0708,
-      "relativeRetentionPerformance": 0.5357
+      "audienceWatchRatio": 1.0689,
+      "relativeRetentionPerformance": 0.53515
     },
     {
       "elapsedVideoTimeRatio": 0.36,
-      "audienceWatchRatio": 1.0619,
-      "relativeRetentionPerformance": 0.5367999999999999
+      "audienceWatchRatio": 1.0601,
+      "relativeRetentionPerformance": 0.5362
     },
     {
       "elapsedVideoTimeRatio": 0.37,
-      "audienceWatchRatio": 1.0513,
-      "relativeRetentionPerformance": 0.53785
+      "audienceWatchRatio": 1.0495,
+      "relativeRetentionPerformance": 0.5373
     },
     {
       "elapsedVideoTimeRatio": 0.38,
-      "audienceWatchRatio": 1.0442,
-      "relativeRetentionPerformance": 0.53885
+      "audienceWatchRatio": 1.0424,
+      "relativeRetentionPerformance": 0.5383
     },
     {
       "elapsedVideoTimeRatio": 0.39,
-      "audienceWatchRatio": 1.0407,
-      "relativeRetentionPerformance": 0.5398499999999999
+      "audienceWatchRatio": 1.0389,
+      "relativeRetentionPerformance": 0.5393
     },
     {
       "elapsedVideoTimeRatio": 0.4,
-      "audienceWatchRatio": 1.0336,
-      "relativeRetentionPerformance": 0.5408
+      "audienceWatchRatio": 1.0318,
+      "relativeRetentionPerformance": 0.5403
     },
     {
       "elapsedVideoTimeRatio": 0.41,
-      "audienceWatchRatio": 1.0248,
-      "relativeRetentionPerformance": 0.54175
+      "audienceWatchRatio": 1.023,
+      "relativeRetentionPerformance": 0.54125
     },
     {
       "elapsedVideoTimeRatio": 0.42,
-      "audienceWatchRatio": 1.0159,
-      "relativeRetentionPerformance": 0.54265
+      "audienceWatchRatio": 1.0141,
+      "relativeRetentionPerformance": 0.54215
     },
     {
       "elapsedVideoTimeRatio": 0.43,
-      "audienceWatchRatio": 1.0124,
-      "relativeRetentionPerformance": 0.54355
+      "audienceWatchRatio": 1.0106,
+      "relativeRetentionPerformance": 0.54305
     },
     {
       "elapsedVideoTimeRatio": 0.44,
-      "audienceWatchRatio": 1.0070999999999999,
-      "relativeRetentionPerformance": 0.5444
+      "audienceWatchRatio": 1.0053,
+      "relativeRetentionPerformance": 0.54395
     },
     {
       "elapsedVideoTimeRatio": 0.45,
-      "audienceWatchRatio": 1.0034999999999998,
-      "relativeRetentionPerformance": 0.5452
+      "audienceWatchRatio": 1.0018,
+      "relativeRetentionPerformance": 0.5448
     },
     {
       "elapsedVideoTimeRatio": 0.46,
-      "audienceWatchRatio": 1.0018,
-      "relativeRetentionPerformance": 0.546
+      "audienceWatchRatio": 1,
+      "relativeRetentionPerformance": 0.5456
     },
     {
       "elapsedVideoTimeRatio": 0.47,
-      "audienceWatchRatio": 0.9947,
-      "relativeRetentionPerformance": 0.54675
+      "audienceWatchRatio": 0.9929000000000001,
+      "relativeRetentionPerformance": 0.5464
     },
     {
       "elapsedVideoTimeRatio": 0.48,
-      "audienceWatchRatio": 0.9823000000000001,
-      "relativeRetentionPerformance": 0.54755
+      "audienceWatchRatio": 0.9806,
+      "relativeRetentionPerformance": 0.5472
     },
     {
       "elapsedVideoTimeRatio": 0.49,
-      "audienceWatchRatio": 0.9664,
-      "relativeRetentionPerformance": 0.5484
+      "audienceWatchRatio": 0.9647,
+      "relativeRetentionPerformance": 0.5481
     },
     {
       "elapsedVideoTimeRatio": 0.5,
-      "audienceWatchRatio": 0.9645999999999999,
-      "relativeRetentionPerformance": 0.54935
+      "audienceWatchRatio": 0.9629000000000001,
+      "relativeRetentionPerformance": 0.54905
     },
     {
       "elapsedVideoTimeRatio": 0.51,
-      "audienceWatchRatio": 0.9540000000000001,
-      "relativeRetentionPerformance": 0.5505
+      "audienceWatchRatio": 0.9523,
+      "relativeRetentionPerformance": 0.5502
     },
     {
       "elapsedVideoTimeRatio": 0.52,
-      "audienceWatchRatio": 0.9521999999999999,
-      "relativeRetentionPerformance": 0.55185
+      "audienceWatchRatio": 0.9505,
+      "relativeRetentionPerformance": 0.55155
     },
     {
       "elapsedVideoTimeRatio": 0.53,
-      "audienceWatchRatio": 0.9487000000000001,
-      "relativeRetentionPerformance": 0.55345
+      "audienceWatchRatio": 0.9470000000000001,
+      "relativeRetentionPerformance": 0.5532
     },
     {
       "elapsedVideoTimeRatio": 0.54,
-      "audienceWatchRatio": 0.9451,
-      "relativeRetentionPerformance": 0.55535
+      "audienceWatchRatio": 0.9434999999999999,
+      "relativeRetentionPerformance": 0.5551
     },
     {
       "elapsedVideoTimeRatio": 0.55,
-      "audienceWatchRatio": 0.9381,
-      "relativeRetentionPerformance": 0.55755
+      "audienceWatchRatio": 0.9364,
+      "relativeRetentionPerformance": 0.5573
     },
     {
       "elapsedVideoTimeRatio": 0.56,
-      "audienceWatchRatio": 0.9327,
-      "relativeRetentionPerformance": 0.56005
+      "audienceWatchRatio": 0.9311,
+      "relativeRetentionPerformance": 0.55985
     },
     {
       "elapsedVideoTimeRatio": 0.57,
-      "audienceWatchRatio": 0.9292,
-      "relativeRetentionPerformance": 0.56285
+      "audienceWatchRatio": 0.9276000000000001,
+      "relativeRetentionPerformance": 0.5627
     },
     {
       "elapsedVideoTimeRatio": 0.58,
-      "audienceWatchRatio": 0.9204000000000001,
-      "relativeRetentionPerformance": 0.5660000000000001
+      "audienceWatchRatio": 0.9187000000000001,
+      "relativeRetentionPerformance": 0.56585
     },
     {
       "elapsedVideoTimeRatio": 0.59,
-      "audienceWatchRatio": 0.9168000000000001,
-      "relativeRetentionPerformance": 0.56955
+      "audienceWatchRatio": 0.9152,
+      "relativeRetentionPerformance": 0.56945
     },
     {
       "elapsedVideoTimeRatio": 0.6,
-      "audienceWatchRatio": 0.9133,
-      "relativeRetentionPerformance": 0.57355
+      "audienceWatchRatio": 0.9117000000000001,
+      "relativeRetentionPerformance": 0.5734
     },
     {
       "elapsedVideoTimeRatio": 0.61,
-      "audienceWatchRatio": 0.9097,
-      "relativeRetentionPerformance": 0.57795
+      "audienceWatchRatio": 0.9081,
+      "relativeRetentionPerformance": 0.57785
     },
     {
       "elapsedVideoTimeRatio": 0.62,
-      "audienceWatchRatio": 0.8991,
-      "relativeRetentionPerformance": 0.5828
+      "audienceWatchRatio": 0.8975,
+      "relativeRetentionPerformance": 0.5827
     },
     {
       "elapsedVideoTimeRatio": 0.63,
-      "audienceWatchRatio": 0.8937999999999999,
-      "relativeRetentionPerformance": 0.58805
+      "audienceWatchRatio": 0.8922,
+      "relativeRetentionPerformance": 0.58795
     },
     {
       "elapsedVideoTimeRatio": 0.64,
-      "audienceWatchRatio": 0.8903,
-      "relativeRetentionPerformance": 0.59365
+      "audienceWatchRatio": 0.8887,
+      "relativeRetentionPerformance": 0.59355
     },
     {
       "elapsedVideoTimeRatio": 0.65,
-      "audienceWatchRatio": 0.8867,
-      "relativeRetentionPerformance": 0.59955
+      "audienceWatchRatio": 0.8852,
+      "relativeRetentionPerformance": 0.59945
     },
     {
       "elapsedVideoTimeRatio": 0.66,
-      "audienceWatchRatio": 0.885,
-      "relativeRetentionPerformance": 0.6057
+      "audienceWatchRatio": 0.8834000000000001,
+      "relativeRetentionPerformance": 0.60565
     },
     {
       "elapsedVideoTimeRatio": 0.67,
-      "audienceWatchRatio": 0.8832,
+      "audienceWatchRatio": 0.8815999999999999,
       "relativeRetentionPerformance": 0.6121
     },
     {
       "elapsedVideoTimeRatio": 0.68,
-      "audienceWatchRatio": 0.8814,
-      "relativeRetentionPerformance": 0.6187
+      "audienceWatchRatio": 0.8798999999999999,
+      "relativeRetentionPerformance": 0.61865
     },
     {
       "elapsedVideoTimeRatio": 0.69,
-      "audienceWatchRatio": 0.8761,
+      "audienceWatchRatio": 0.8745999999999999,
       "relativeRetentionPerformance": 0.62535
     },
     {
       "elapsedVideoTimeRatio": 0.7,
-      "audienceWatchRatio": 0.8565999999999999,
-      "relativeRetentionPerformance": 0.63215
+      "audienceWatchRatio": 0.8551000000000001,
+      "relativeRetentionPerformance": 0.6321
     },
     {
       "elapsedVideoTimeRatio": 0.71,
-      "audienceWatchRatio": 0.8549,
-      "relativeRetentionPerformance": 0.63905
+      "audienceWatchRatio": 0.8534,
+      "relativeRetentionPerformance": 0.639
     },
     {
       "elapsedVideoTimeRatio": 0.72,
-      "audienceWatchRatio": 0.8478,
+      "audienceWatchRatio": 0.8462999999999999,
       "relativeRetentionPerformance": 0.6461
     },
     {
       "elapsedVideoTimeRatio": 0.73,
-      "audienceWatchRatio": 0.8478,
+      "audienceWatchRatio": 0.8462999999999999,
       "relativeRetentionPerformance": 0.6535
     },
     {
       "elapsedVideoTimeRatio": 0.74,
-      "audienceWatchRatio": 0.8406999999999999,
+      "audienceWatchRatio": 0.8392000000000001,
       "relativeRetentionPerformance": 0.66135
     },
     {
       "elapsedVideoTimeRatio": 0.75,
-      "audienceWatchRatio": 0.8319,
+      "audienceWatchRatio": 0.8304,
       "relativeRetentionPerformance": 0.6697
     },
     {
       "elapsedVideoTimeRatio": 0.76,
-      "audienceWatchRatio": 0.8319,
+      "audienceWatchRatio": 0.8304,
       "relativeRetentionPerformance": 0.67865
     },
     {
       "elapsedVideoTimeRatio": 0.77,
-      "audienceWatchRatio": 0.8283,
+      "audienceWatchRatio": 0.8269,
       "relativeRetentionPerformance": 0.68815
     },
     {
       "elapsedVideoTimeRatio": 0.78,
-      "audienceWatchRatio": 0.8319,
+      "audienceWatchRatio": 0.8304,
       "relativeRetentionPerformance": 0.6980500000000001
     },
     {
       "elapsedVideoTimeRatio": 0.79,
-      "audienceWatchRatio": 0.823,
+      "audienceWatchRatio": 0.8216,
       "relativeRetentionPerformance": 0.7081
     },
     {
       "elapsedVideoTimeRatio": 0.8,
-      "audienceWatchRatio": 0.8212,
+      "audienceWatchRatio": 0.8198000000000001,
       "relativeRetentionPerformance": 0.71775
     },
     {
       "elapsedVideoTimeRatio": 0.81,
-      "audienceWatchRatio": 0.8142,
+      "audienceWatchRatio": 0.8127,
       "relativeRetentionPerformance": 0.7267
     },
     {
       "elapsedVideoTimeRatio": 0.82,
-      "audienceWatchRatio": 0.8053,
+      "audienceWatchRatio": 0.8039000000000001,
       "relativeRetentionPerformance": 0.73445
     },
     {
       "elapsedVideoTimeRatio": 0.83,
-      "audienceWatchRatio": 0.8018000000000001,
+      "audienceWatchRatio": 0.8004000000000001,
       "relativeRetentionPerformance": 0.74095
     },
     {
       "elapsedVideoTimeRatio": 0.84,
-      "audienceWatchRatio": 0.7965000000000001,
+      "audienceWatchRatio": 0.7951,
       "relativeRetentionPerformance": 0.7462
     },
     {
       "elapsedVideoTimeRatio": 0.85,
-      "audienceWatchRatio": 0.7912,
+      "audienceWatchRatio": 0.7898000000000001,
       "relativeRetentionPerformance": 0.7504
     },
     {
       "elapsedVideoTimeRatio": 0.86,
-      "audienceWatchRatio": 0.7876000000000001,
+      "audienceWatchRatio": 0.7862,
       "relativeRetentionPerformance": 0.7537499999999999
     },
     {
       "elapsedVideoTimeRatio": 0.87,
-      "audienceWatchRatio": 0.7823,
+      "audienceWatchRatio": 0.7809,
       "relativeRetentionPerformance": 0.7564
     },
     {
       "elapsedVideoTimeRatio": 0.88,
-      "audienceWatchRatio": 0.777,
+      "audienceWatchRatio": 0.7756000000000001,
       "relativeRetentionPerformance": 0.7585
     },
     {
       "elapsedVideoTimeRatio": 0.89,
-      "audienceWatchRatio": 0.7646,
+      "audienceWatchRatio": 0.7633,
       "relativeRetentionPerformance": 0.7602
     },
     {
       "elapsedVideoTimeRatio": 0.9,
-      "audienceWatchRatio": 0.7593000000000001,
+      "audienceWatchRatio": 0.758,
       "relativeRetentionPerformance": 0.76155
     },
     {
       "elapsedVideoTimeRatio": 0.91,
-      "audienceWatchRatio": 0.7504000000000001,
+      "audienceWatchRatio": 0.7491,
       "relativeRetentionPerformance": 0.7625500000000001
     },
     {
       "elapsedVideoTimeRatio": 0.92,
-      "audienceWatchRatio": 0.7326999999999999,
+      "audienceWatchRatio": 0.7314,
       "relativeRetentionPerformance": 0.76325
     },
     {
       "elapsedVideoTimeRatio": 0.93,
-      "audienceWatchRatio": 0.7239,
+      "audienceWatchRatio": 0.7226,
       "relativeRetentionPerformance": 0.7637
     },
     {
       "elapsedVideoTimeRatio": 0.94,
-      "audienceWatchRatio": 0.715,
+      "audienceWatchRatio": 0.7138,
       "relativeRetentionPerformance": 0.7639
     },
     {
       "elapsedVideoTimeRatio": 0.95,
-      "audienceWatchRatio": 0.7097,
+      "audienceWatchRatio": 0.7084999999999999,
       "relativeRetentionPerformance": 0.76385
     },
     {
       "elapsedVideoTimeRatio": 0.96,
-      "audienceWatchRatio": 0.708,
+      "audienceWatchRatio": 0.7067,
       "relativeRetentionPerformance": 0.7637
     },
     {
       "elapsedVideoTimeRatio": 0.97,
-      "audienceWatchRatio": 0.7044,
+      "audienceWatchRatio": 0.7031999999999999,
       "relativeRetentionPerformance": 0.76345
     },
     {
       "elapsedVideoTimeRatio": 0.98,
-      "audienceWatchRatio": 0.6990999999999999,
+      "audienceWatchRatio": 0.6979000000000001,
       "relativeRetentionPerformance": 0.76305
     },
     {
       "elapsedVideoTimeRatio": 0.99,
-      "audienceWatchRatio": 0.6956,
+      "audienceWatchRatio": 0.6943,
       "relativeRetentionPerformance": 0.7625500000000001
     },
     {
       "elapsedVideoTimeRatio": 1,
-      "audienceWatchRatio": 0.6956,
+      "audienceWatchRatio": 0.6943,
       "relativeRetentionPerformance": 0.7621
     }
   ],
