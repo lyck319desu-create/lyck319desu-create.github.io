@@ -127,8 +127,11 @@ jobs:
               cid=p[0]; r={'tags':p[1] if len(p)>1 else '','tabs':{}}
               for tab in ['videos','shorts']:
                   try:
-                      d=json.loads(subprocess.run(['yt-dlp','--flat-playlist','--playlist-end','15','-J',f'https://www.youtube.com/channel/{cid}/{tab}'],capture_output=True,text=True,timeout=60).stdout or '{}')
-                  except Exception: d={}
+                      pr=subprocess.run(['yt-dlp','--flat-playlist','--playlist-end','15','-J',f'https://www.youtube.com/channel/{cid}/{tab}'],capture_output=True,text=True,timeout=60)
+                      d=json.loads(pr.stdout or 'null') or {}
+                      if not d: r.setdefault('err',{})[tab]=(pr.stderr or '')[-300:]
+                  except Exception as ex:
+                      d={}; r.setdefault('err',{})[tab]=str(ex)[-300:]
                   r['name']=d.get('channel') or r.get('name')
                   r['tabs'][tab]=[{'id':e.get('id'),'title':e.get('title'),'views':e.get('view_count')} for e in (d.get('entries') or []) if e]
               out[cid]=r
