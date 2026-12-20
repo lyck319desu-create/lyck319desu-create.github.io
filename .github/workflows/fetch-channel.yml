@@ -114,6 +114,26 @@ jobs:
               known[cid]={'name':html.unescape(t[1]) if t else None,'created':m[1] if m else None,'recent':vids,'fetched':datetime.datetime.utcnow().isoformat()[:16]}
           json.dump(known,open(out,'w'),ensure_ascii=False,indent=1)
           PY
+      - name: refresh-ytdlp
+        # .github/fetch-refresh.txt の UC ID ごとに、yt-dlp で動画・ショートの直近15本の再生数を取り直す（RSS が返らないときの代わり）
+        run: |
+          [ -f .github/fetch-refresh.txt ] || exit 0
+          python3 - <<'PY'
+          import json,subprocess,datetime
+          out={}
+          for line in open('.github/fetch-refresh.txt'):
+              p=line.strip().split('\t')
+              if not p or not p[0].startswith('UC'): continue
+              cid=p[0]; r={'tags':p[1] if len(p)>1 else '','tabs':{}}
+              for tab in ['videos','shorts']:
+                  try:
+                      d=json.loads(subprocess.run(['yt-dlp','--flat-playlist','--playlist-end','15','-J',f'https://www.youtube.com/channel/{cid}/{tab}'],capture_output=True,text=True,timeout=60).stdout or '{}')
+                  except Exception: d={}
+                  r['name']=d.get('channel') or r.get('name')
+                  r['tabs'][tab]=[{'id':e.get('id'),'title':e.get('title'),'views':e.get('view_count')} for e in (d.get('entries') or []) if e]
+              out[cid]=r
+          json.dump({'fetched':datetime.datetime.utcnow().isoformat()[:16],'channels':out},open('analysis/raw/search/refresh.json','w'),ensure_ascii=False,indent=1)
+          PY
       - name: thumb-notes
         # サムネは載せずに、文字（OCR）と主な色と明るさの配置だけを analysis/raw/<handle>/thumbs_notes.json に残す
         run: |
