@@ -1,0 +1,23 @@
+name: thumbs-commit
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/thumbs-ids.txt']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p analysis/thumbs_bench
+          while read -r id; do
+            case "$id" in ""|"#"*) continue;; esac
+            for q in maxresdefault hqdefault; do
+              curl -sf -o "analysis/thumbs_bench/$id.jpg" "https://i.ytimg.com/vi/$id/$q.jpg" && break
+            done
+          done < .github/thumbs-ids.txt
+          ls -la analysis/thumbs_bench
+          git config user.name github-actions; git config user.email actions@github.com
+          git add analysis/thumbs_bench && git commit -qm "bench thumbs" && git pull -q --rebase && git push -q || true
