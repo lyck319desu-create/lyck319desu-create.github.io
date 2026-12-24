@@ -114,7 +114,7 @@ const L=[
 ...q('c','hc',[['h12_03',[['l',[1.4,2.7,-7.2],[1.0,3.6,-6.2],[0,1.5,0.5],[0,1.2,6]]]]]),
 ...q('r','hr',[['h12_04',[['o',[0,1.1,0],3.0,3.8,1.6,1.7,0.1,-0.1]]]])];
 // 1行目は「4分の町」と「58分の町」で半分ずつ
-const a=K.R('h01_01'),m=K.Rf('h01_01',0.48);L[0].t0=a;L[0].t1=m;L[1].t0=m;L[1].t1=K.RE('h01_01');for(let i=0;i<L.length-1;i++)L[i].t1=L[i+1].t0;return L;},
+const a=K.R('h01_01'),m=K.Rf('h01_01',0.5);L[0].t0=a;L[0].t1=m;L[1].t0=m;L[1].t1=K.RE('h01_01');for(let i=0;i<L.length-1;i++)L[i].t1=L[i+1].t0;return L;},
 anim(K,t){const R=K.R,E=K.RE,F=K.Rf,cl=K.cl,ss=K.ss,In=(a,b)=>t>=R(a)&&t<(NX[b]?R(NX[b]):E(b)+99),since=id=>t-R(id),pr=(id,a=0,b=1)=>cl((t-F(id,a))/(F(id,b)-F(id,a)));
 const cur=IDS.filter(i=>t>=R(i)).pop()||IDS[0],s=SETOF[cur];
 if(s.includes('c')){const C=S.c,{sora:a,gra:b}=C,y=C.y,p=(x,z)=>[x,y(x,z),z];C.sea.userData.set(t,0.12,0.07);C.foam.set(t);calm(a);calm(b);C.tr.set(0);C.rul.visible=cur==='h03_01'||cur==='h03_03';C.shore.forEach(([m])=>m.visible=false);C.dog.visible=false;C.ppl.forEach(d=>d.visible=false);b.visible=true;
