@@ -66,7 +66,7 @@ def dest(p):
     n = nf(p.name).lower(); e = p.suffix.lower(); ch = next((c for c, r in CH if re.search(r, n)), None)
     if p.is_dir(): return [F[1], ch] if ch else [F[4]]
     if e in VID or e == '.srt':
-        return [F[0], ch] if ch else ([F[3]] if e in VID else [F[4]])
+        return [F[1], ch] if ch else ([F[3]] if e in VID else [F[4]])   # 1_これから投稿 は人が作るリンクだけ
     if e in IMG or e in AUD: return [F[1], ch or 'その他']
     if e in DOC: return [F[1], ch] if ch else [F[2]]
     return [F[4]]
