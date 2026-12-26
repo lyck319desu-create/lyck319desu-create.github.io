@@ -1,0 +1,18 @@
+name: niche-scan
+on:
+  push:
+    branches: ['claude/project-thread-6653lq']
+    paths: ['.github/niche/**']
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in .github/niche/*.tsv; do b=$(basename $f .tsv); [ -f analysis/raw/niche/run_$b.json.gz ] || python3 tools_niche/scan.py $f analysis/raw/niche; done
+      - run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add analysis/raw/niche && git commit -m "Fetch niche scan data" && git pull --rebase -q && git push || echo nothing
