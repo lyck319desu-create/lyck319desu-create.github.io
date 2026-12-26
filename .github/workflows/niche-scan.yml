@@ -22,7 +22,8 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 6, matrix: { b: "${{ fromJson(needs.list.outputs.m) }}" } }
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools_niche/scan.py .github/niche/${{ matrix.b }}.tsv analysis/raw/niche
+      - env: { SINCE: "2025-06-01" }
+        run: python3 tools_niche/scan.py .github/niche/${{ matrix.b }}.tsv analysis/raw/niche
       - run: |
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
           git add analysis/raw/niche && git commit -m "Fetch niche scan data ${{ matrix.b }}"

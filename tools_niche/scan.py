@@ -58,7 +58,7 @@ def vids(d):
         R.append(dict(id=next(walk(v,'videoId'),None),t=txt(o.get('primaryText')),v=num(txt(o.get('secondaryText'))) or num((re.search(r', ([\d.,]+ ?(?:thousand|million|billion|[KMB])?) views?',v.get('accessibilityText') or '') or [0,''])[1].replace(' thousand','K').replace(' million','M').replace(' billion','B')),d=None,age=None,c=None,cn=None,s=1))
     return R
 def sp(period,dur):
-    f=bytes([8,period,16,1])+(bytes([24,dur]) if dur else b'')
+    f=(bytes([8,period]) if period else b'')+bytes([16,1])+(bytes([24,dur]) if dur else b'')
     return base64.b64encode(bytes([8,3,18,len(f)])+f).decode()
 def search(a):
     tag,gl,q,period,dur=a
@@ -70,7 +70,7 @@ jobs=[]
 for l in open(qf):
     p=l.rstrip('\n').split('\t')
     if len(p)<3 or l[0]=='#': continue
-    for per,dur in ((5,2),(5,3),(4,0)): jobs.append((p[0],p[1],p[2],per,dur))
+    for per,dur in (((5,2),(5,3),(4,0),(0,2),(0,3)) if len(p)>3 else ((5,2),(5,3),(4,0))): jobs.append((p[0],p[1],p[2],per,dur))
 print('searches',len(jobs))
 with ThreadPoolExecutor(8) as ex: S=list(ex.map(search,jobs))
 print('rows',sum(len(s['r']) for s in S),'empty',sum(not s['r'] for s in S))
