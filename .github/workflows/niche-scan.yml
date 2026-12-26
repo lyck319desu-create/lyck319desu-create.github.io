@@ -6,13 +6,24 @@ on:
 permissions:
   contents: write
 jobs:
-  scan:
+  list:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    outputs: { m: "${{ steps.a.outputs.m }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          for f in .github/niche/*.tsv; do b=$(basename $f .tsv); [ -f analysis/raw/niche/run_$b.json.gz ] || python3 tools_niche/scan.py $f analysis/raw/niche; done
+      - id: a
+        run: |
+          m=$(for f in .github/niche/*.tsv; do b=$(basename $f .tsv); [ -f analysis/raw/niche/run_$b.json.gz ] || echo $b; done | jq -Rnc '[inputs]'); echo "m=$m" >> $GITHUB_OUTPUT
+  scan:
+    needs: list
+    if: needs.list.outputs.m != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { b: "${{ fromJson(needs.list.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools_niche/scan.py .github/niche/${{ matrix.b }}.tsv analysis/raw/niche
       - run: |
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
-          git add analysis/raw/niche && git commit -m "Fetch niche scan data" && git pull --rebase -q && git push || echo nothing
+          git add analysis/raw/niche && git commit -m "Fetch niche scan data ${{ matrix.b }}"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push && break; sleep $((RANDOM%8+2)); done

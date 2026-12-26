@@ -55,7 +55,7 @@ def vids(d):
         R.append(dict(id=v.get('contentId'),t=txt(md.get('title')),v=num(vw),d=dd,age=ag,c=cid,cn=None))
     for v in walk(d,'shortsLockupViewModel'):
         o=v.get('overlayMetadata') or {}
-        R.append(dict(id=next(walk(v,'videoId'),None),t=txt(o.get('primaryText')),v=num(txt(o.get('secondaryText'))),d=None,age=None,c=None,cn=None,s=1))
+        R.append(dict(id=next(walk(v,'videoId'),None),t=txt(o.get('primaryText')),v=num(txt(o.get('secondaryText'))) or num((re.search(r', ([\d.,]+ ?(?:thousand|million|billion|[KMB])?) views?',v.get('accessibilityText') or '') or [0,''])[1].replace(' thousand','K').replace(' million','M').replace(' billion','B')),d=None,age=None,c=None,cn=None,s=1))
     return R
 def sp(period,dur):
     f=bytes([8,period,16,1])+(bytes([24,dur]) if dur else b'')
@@ -78,8 +78,10 @@ best={}
 for s in S:
     for v in s['r']:
         if v['c'] and (v['v'] or 0)>=3000: best[v['c']]=max(best.get(v['c'],0),v['v'])
-known={}
-if os.path.exists(out+'/about.json'): known=json.load(open(out+'/about.json'))
+known={}; B=os.path.basename(qf).split('.')[0]
+import glob
+for f in glob.glob(out+'/about*.json'): known.update(json.load(open(f)))
+old=set(known)
 ids=[c for c in sorted(best,key=lambda c:-best[c]) if c not in known][:MAXCH]; print('channels',len(best),'new',len(ids))
 def about(c):
     d=post('browse',{'browseId':c}); hd=d.get('header') or {}
@@ -95,7 +97,7 @@ with ThreadPoolExecutor(12) as ex:
     for c,a in ex.map(about,ids):
         if a: known[c]=a
 print('about',len(known))
-json.dump(known,open(out+'/about.json','w'),ensure_ascii=False)
+json.dump({c:known[c] for c in known if c not in old},open(f'{out}/about_{B}.json','w'),ensure_ascii=False)
 new=[c for c in best if c in known and known[c]['j']>=SINCE and (known[c]['sub'] or 0)>=300]; print('new channels',len(new))
 def tabs(c):
     r={}
