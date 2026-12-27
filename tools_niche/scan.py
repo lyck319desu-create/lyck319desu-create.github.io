@@ -66,9 +66,10 @@ def search(a):
     tk=[c.get('token') for c in walk(d,'continuationCommand') if c.get('token')]
     if tk and len(R)>=15: R+=vids(post('search',{'continuation':tk[-1]},gl))
     return dict(tag=tag,gl=gl,q=q,p=period,dur=dur,r=R)
-jobs=[]
+jobs=[]; CH=[]
 for l in open(qf):
     p=l.rstrip('\n').split('\t')
+    if p[0]=='CH': CH.append(p[1]); continue
     if len(p)<3 or l[0]=='#': continue
     for per,dur in (((5,2),(5,3),(4,0),(0,2),(0,3)) if len(p)>3 else ((5,2),(5,3),(4,0))): jobs.append((p[0],p[1],p[2],per,dur))
 print('searches',len(jobs))
@@ -82,7 +83,7 @@ known={}; B=os.path.basename(qf).split('.')[0]
 import glob
 for f in glob.glob(out+'/about*.json'): known.update(json.load(open(f)))
 old=set(known)
-ids=[c for c in sorted(best,key=lambda c:-best[c]) if c not in known][:MAXCH]; print('channels',len(best),'new',len(ids))
+ids=([c for c in CH if c not in known]+[c for c in sorted(best,key=lambda c:-best[c]) if c not in known and c not in CH])[:MAXCH]; print('channels',len(best),'new',len(ids))
 def about(c):
     d=post('browse',{'browseId':c}); hd=d.get('header') or {}
     for tk in [x.get('token') for x in walk(hd,'continuationCommand') if x.get('token')][:3]:
@@ -99,10 +100,17 @@ with ThreadPoolExecutor(12) as ex:
 print('about',len(known))
 json.dump({c:known[c] for c in known if c not in old},open(f'{out}/about_{B}.json','w'),ensure_ascii=False)
 new=[c for c in best if c in known and known[c]['j']>=SINCE and (known[c]['sub'] or 0)>=300]; print('new channels',len(new))
+new+=[c for c in CH if c not in new]
 def tabs(c):
     r={}
     for t,p in (('videos','EgZ2aWRlb3PyBgQKAjoA'),('shorts','EgZzaG9ydHPyBgUKA5oBAA==')):
         r[t]=[{k:v[k] for k in ('id','t','v','d','age')} for v in vids(post('browse',{'browseId':c,'params':p}))][:30]
     return c,r
 with ThreadPoolExecutor(10) as ex: T=dict(ex.map(tabs,new))
-json.dump(dict(date=time.strftime('%Y-%m-%d %H:%MZ',time.gmtime()),search=S,tabs=T),gzip.open(out+'/run_%s.json.gz'%os.path.basename(qf).split('.')[0],'wt'),ensure_ascii=False)
+def feed(c):  # 正確な公開日時と再生数（直近15本）と、いまの登録者
+    try: x=urllib.request.urlopen(urllib.request.Request('https://www.youtube.com/feeds/videos.xml?channel_id='+c,headers={'User-Agent':UA}),timeout=30).read().decode()
+    except Exception as e: return c,str(e)
+    return c,[dict(id=i,p=p,t=t,v=int(v)) for i,t,p,v in re.findall(r'<entry>.*?<yt:videoId>(.*?)</yt:videoId>.*?<title>(.*?)</title>.*?<published>(.*?)</published>.*?views="(\d+)"',x,re.S)]
+with ThreadPoolExecutor(6) as ex: F=dict(ex.map(feed,CH))
+A=dict(x for x in ThreadPoolExecutor(8).map(about,CH))
+json.dump(dict(date=time.strftime('%Y-%m-%d %H:%MZ',time.gmtime()),search=S,tabs=T,feed=F,ch=A),gzip.open(out+'/run_%s.json.gz'%os.path.basename(qf).split('.')[0],'wt'),ensure_ascii=False)
