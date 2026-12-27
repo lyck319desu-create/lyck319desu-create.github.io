@@ -66,9 +66,10 @@ def search(a):
     tk=[c.get('token') for c in walk(d,'continuationCommand') if c.get('token')]
     if tk and len(R)>=15: R+=vids(post('search',{'continuation':tk[-1]},gl))
     return dict(tag=tag,gl=gl,q=q,p=period,dur=dur,r=R)
-jobs=[]; CH=[]
+jobs=[]; CH=[]; MIN=3000
 for l in open(qf):
     p=l.rstrip('\n').split('\t')
+    if p[0]=='MIN': MIN=int(p[1]); continue
     if p[0]=='CH': CH.append(p[1]); continue
     if len(p)<3 or l[0]=='#': continue
     for per,dur in (((5,2),(5,3),(4,0),(0,2),(0,3)) if len(p)>3 else ((5,2),(5,3),(4,0))): jobs.append((p[0],p[1],p[2],per,dur))
@@ -78,7 +79,7 @@ print('rows',sum(len(s['r']) for s in S),'empty',sum(not s['r'] for s in S))
 best={}
 for s in S:
     for v in s['r']:
-        if v['c'] and (v['v'] or 0)>=3000: best[v['c']]=max(best.get(v['c'],0),v['v'])
+        if v['c'] and (v['v'] or 0)>=MIN: best[v['c']]=max(best.get(v['c'],0),v['v'] or 0)
 known={}; B=os.path.basename(qf).split('.')[0]
 import glob
 for f in glob.glob(out+'/about*.json'): known.update(json.load(open(f)))
@@ -99,7 +100,7 @@ with ThreadPoolExecutor(12) as ex:
         if a: known[c]=a
 print('about',len(known))
 json.dump({c:known[c] for c in known if c not in old},open(f'{out}/about_{B}.json','w'),ensure_ascii=False)
-new=[c for c in best if c in known and known[c]['j']>=SINCE and (known[c]['sub'] or 0)>=300]; print('new channels',len(new))
+new=[c for c in best if c in known and known[c]['j']>=SINCE and (known[c]['sub'] or 0)>=(300 if MIN else 0)]; print('new channels',len(new))
 new+=[c for c in CH if c not in new]
 def tabs(c):
     r={}
